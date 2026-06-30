@@ -3,6 +3,7 @@
 #include <random>
 #include <vector>
 #include <cstdlib>
+#include <fstream>
 using namespace std;
 
 vector<std::string> bazaSlow = {
@@ -23,7 +24,6 @@ vector<std::string> bazaSlow = {
 };
 random_device rd;
 mt19937 gen(rd());
-
 uniform_int_distribution<> distr(0, bazaSlow.size() - 1);
 int wylosowanyIndeks = distr(gen);
 string wylosowaneSlowo = bazaSlow[wylosowanyIndeks];
@@ -100,6 +100,7 @@ void rysujWisielca(int zycia){
 
 void ukryteSlowo(){
     int iloscSlow = wylosowaneSlowo.size();
+    cout << "Ilosc slow: " << iloscSlow << endl;
     for(int i = 1; i <= iloscSlow; i++){
         cout << "- ";
     }
@@ -108,6 +109,10 @@ void ukryteSlowo(){
 int main(){
     int zycia = 6;
     string odgadywane;
+    // cout << "Mozliwe tematy slow: \n";
+    // cout << "   1. Zwirzeta\n";
+    // cout <<"    2. Rzeczy\n";
+    // cout << "   3. Pojazdy\n";
     while(zycia != 0){
         std::cout << "\033[2J\033[H";
         rysujWisielca(zycia);
